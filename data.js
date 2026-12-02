@@ -23,7 +23,7 @@ window.SP_DATA = {
       price: 10.00,
       originalPrice: 13.75,
       offer: { quantity: 2, price: 19.00 },
-      inventory: { available: 5, lotSize: 12 },
+      inventory: { available: 4, lotSize: 12 },
       featuredPriority: 1,
       category: 'Creatinas', 
       image: 'assets/creatinas/nutrex.webp', 
