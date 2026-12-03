@@ -195,7 +195,7 @@ window.SP_DATA = {
       id: 'nutrex-whey-2lb-vanilla',
       name: 'Nutrex 100% Whey Protein',
       presentation: '2 lb',
-      price: 40.00,
+      price: 42.00,
       category: 'Proteínas',
       image: 'assets/optimized/proteinas/nutrex-100-whey-vainilla.webp',
       status: 'Por encargo',
