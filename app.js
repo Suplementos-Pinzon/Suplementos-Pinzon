@@ -21,6 +21,21 @@ const revealObserver = 'IntersectionObserver' in window
     }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
   : null;
 
+const heroSection = document.getElementById('inicio');
+if (heroSection && 'IntersectionObserver' in window) {
+  let heroControlsObserver;
+  const observeHeroControls = () => {
+    heroControlsObserver?.disconnect();
+    const overlapZone = Math.max(0, window.innerHeight - 110);
+    heroControlsObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('hero-controls-hidden', entry.isIntersecting);
+    }, { rootMargin: `-${overlapZone}px 0px 0px 0px` });
+    heroControlsObserver.observe(heroSection);
+  };
+  observeHeroControls();
+  window.addEventListener('resize', observeHeroControls, { passive: true });
+}
+
 function observeReveals(container) {
   if (!revealObserver) return;
   container.querySelectorAll('.section-head, .product-card, .combo-card, .about-copy, .carousel-wrapper, .contact-actions')
@@ -210,8 +225,8 @@ const welcomeBotGuides = {
     productId: 'nutrex60',
     productType: 'product',
     category: 'Creatinas',
-    productName: 'Nutrex Creatina Monohidratada',
-    specs: '60 porciones · $10.00. Olympus Supps también está disponible: 60 porciones · $9.50.',
+    productName: 'Creatina Nutrex Monohidratada',
+    specs: `60 porciones · ${money(products.find(product => product.id === 'nutrex60').price)}. Olympus Supps también está disponible: 60 porciones · $11.00.`,
     whatsapp: 'Hola, estaba usando el asesor en la web y tengo dudas sobre cómo tomar la Creatina Monohidratada.'
   },
   'Ganadores de peso': {
@@ -406,6 +421,16 @@ function productCard(p) {
   const offerDiscount = regularOfferTotal
     ? Math.round((offerSavings / regularOfferTotal) * 100)
     : 0;
+  const isPreorder = p.status?.toLowerCase().includes('preventa');
+  const stockHeading = isPreorder
+    ? `Preventa${p.inventory?.lotNumber ? ` · Lote ${p.inventory.lotNumber}` : ''}`
+    : 'Disponibilidad inmediata';
+  const productBadge = isPreorder
+    ? `<span class="product-badge nutrex-preorder-badge">${stockHeading}</span>`
+    : p.featured ? '<span class="product-badge">Destacado</span>' : '';
+  const addButtonLabel = isPreorder
+    ? `Agregar al pedido · ${money(p.price)}`
+    : 'Agregar al carrito';
   
   const flavorsHTML = hasFlavors ? `
     <div class="flavor-select-wrap">
@@ -447,7 +472,7 @@ function productCard(p) {
   return `
     <article class="product-card${p.featured ? ' is-featured' : ''}" data-category="${p.category}" data-product-id="${p.id}">
       <div class="product-image ${p.id}${p.flavors?.[0]?.lightBackground ? ' has-light-image-background' : ''}">
-        ${p.featured ? '<span class="product-badge">Destacado</span>' : ''}
+        ${productBadge}
         ${p.offer ? `<span class="offer-image-badge">${p.offer.quantity} POR ${money(p.offer.price)}</span>` : ''}
         <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div class=\\'image-fallback\\'>${p.name}</div>'">
       </div>
@@ -473,7 +498,7 @@ function productCard(p) {
         ${p.inventory ? `
           <div class="stock-callout" data-stock-product="${p.id}">
             <div class="stock-callout-heading">
-              <strong>Disponibilidad inmediata</strong>
+              <strong>${stockHeading}</strong>
               <span>${p.inventory.available} de ${p.inventory.lotSize} unidades</span>
             </div>
             <div class="stock-meter" role="progressbar" aria-label="Unidades disponibles del lote" aria-valuemin="0" aria-valuemax="${p.inventory.lotSize}" aria-valuenow="${p.inventory.available}">
@@ -493,14 +518,14 @@ function productCard(p) {
           </span>
           ${p.savings ? `<span class="savings-badge">Ahorras ${money(p.savings)}</span>` : ''}
           ${p.offer ? '<span class="unit-price-note">Precio por unidad</span>' : ''}
-          <small class="product-status ${productStatusClass(p.flavors?.[0]?.status || p.status)}">${p.flavors?.[0]?.status || p.status}</small>
+          <small class="product-status ${productStatusClass(p.flavors?.[0]?.status || p.status)}">${p.flavors?.[0]?.status || p.status || ''}</small>
         </div>
         ${p.offer ? `
           <div class="offer-actions">
             <button class="card-btn add-to-cart-btn offer-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-add-quantity="${p.offer.quantity}" data-available-label="Agregar dúo · ${money(p.offer.price)}">Agregar dúo · ${money(p.offer.price)}</button>
             <button class="card-btn add-to-cart-btn offer-single-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="Agregar 1 · ${money(p.price)}">Agregar 1 · ${money(p.price)}</button>
           </div>
-        ` : `<button class="card-btn add-to-cart-btn" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="Agregar al carrito">Agregar al carrito</button>`}
+        ` : `<button class="card-btn add-to-cart-btn${isPreorder ? ' nutrex-preorder-cta' : ''}" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="${addButtonLabel}">${addButtonLabel}</button>`}
       </div>
     </article>`;
 }
@@ -535,36 +560,29 @@ renderProducts();
 const nutrexNotice = document.getElementById('nutrexNotice');
 const nutrexNoticeClose = document.getElementById('nutrexNoticeClose');
 const nutrexProduct = products.find(product => product.id === 'nutrex60');
-if (nutrexNotice && nutrexNoticeClose && nutrexProduct?.inventory && nutrexProduct.offer) {
+if (nutrexNotice && nutrexNoticeClose && nutrexProduct?.inventory) {
   const { available, lotSize } = nutrexProduct.inventory;
-  const regularUnitPrice = nutrexProduct.originalPrice > nutrexProduct.price
-    ? nutrexProduct.originalPrice
-    : nutrexProduct.price;
-  const regularDuoPrice = regularUnitPrice * nutrexProduct.offer.quantity;
-  const duoSavings = regularDuoPrice - nutrexProduct.offer.price;
-  const duoDiscount = Math.round((duoSavings / regularDuoPrice) * 100);
   const stockRatio = Math.round((available / lotSize) * 100);
+  const lotNumber = nutrexProduct.inventory.lotNumber;
+  document.querySelector('.nutrex-notice-label').textContent =
+    nutrexProduct.status?.toLowerCase().includes('preventa')
+      ? `Preventa exclusiva${lotNumber ? ` · Lote ${lotNumber}` : ''}`
+      : 'Oferta especial';
   document.getElementById('nutrexNoticeStockText').textContent =
-    `🔥 Stock físico: Solo quedan ${available} de ${lotSize} unidades para entrega inmediata`;
+    `🔥 Preventa${lotNumber ? ` · Lote ${lotNumber}` : ''}: Solo quedan ${available} de ${lotSize} unidades`;
   document.getElementById('nutrexNoticeStockCount').textContent = `${stockRatio}% disponible`;
   const stockMeter = nutrexNotice.querySelector('.nutrex-stock-meter');
   stockMeter.setAttribute('aria-valuemax', String(lotSize));
   stockMeter.setAttribute('aria-valuenow', String(available));
   document.getElementById('nutrexNoticeStockBar').style.width = `${stockRatio}%`;
   document.getElementById('nutrexNoticeSinglePrice').textContent = money(nutrexProduct.price);
-  document.getElementById('nutrexNoticeSingleRegular').textContent = money(regularUnitPrice);
-  document.getElementById('nutrexNoticeChoice').textContent =
-    `MÁS ELEGIDO · AHORRAS ${money(duoSavings)}`;
-  document.getElementById('nutrexNoticeDuoPrice').textContent =
-    `${nutrexProduct.offer.quantity} × ${money(nutrexProduct.offer.price)}`;
-  document.getElementById('nutrexNoticeDuoRegular').textContent = money(regularDuoPrice);
-  document.getElementById('nutrexNoticeUnitPrice').textContent =
-    `Solo ${money(nutrexProduct.offer.price / nutrexProduct.offer.quantity)} cada una`;
-  const duoButton = nutrexNotice.querySelector('[data-add-quantity]');
-  duoButton.textContent = `Agregar dúo · ${money(nutrexProduct.offer.price)}`;
-  const singleButton = nutrexNotice.querySelector('.nutrex-notice-secondary');
-  singleButton.textContent = `Agregar 1 unidad · ${money(nutrexProduct.price)}`;
-  document.getElementById('nutrexNoticePriceBadge').textContent = `${duoDiscount}% OFF`;
+  const nutrexNoticeOriginalPrice = document.getElementById('nutrexNoticeOriginalPrice');
+  nutrexNoticeOriginalPrice.hidden = !(nutrexProduct.originalPrice > nutrexProduct.price);
+  if (!nutrexNoticeOriginalPrice.hidden) {
+    nutrexNoticeOriginalPrice.textContent = `Antes ${money(nutrexProduct.originalPrice)}`;
+  }
+  nutrexNotice.querySelector('.nutrex-notice-cta').textContent =
+    `Agregar al carrito · ${money(nutrexProduct.price)}`;
 
   window.setTimeout(() => {
     nutrexNotice.showModal();
