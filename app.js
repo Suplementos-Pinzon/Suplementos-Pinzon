@@ -97,11 +97,16 @@ function addToCart(type, id, card, addButton) {
   const itemData = (type === 'product' ? products : combos).find(item => item.id === id);
   if (!itemData) return false;
 
+  const selectedFlavorIndex = card?.querySelector('.flavor-select')?.selectedIndex;
+  const selectedFlavorData = itemData.flavors?.[selectedFlavorIndex];
+  const status = selectedFlavorData?.status || itemData.status || '';
+  if (status.toLowerCase().includes('agotado')) return false;
+
   const addQuantity = Number(addButton?.dataset.addQuantity) || 1;
   const cartQuantity = type === 'product' ? getCartProductQuantity(id) : 0;
   if (itemData.inventory && cartQuantity + addQuantity > itemData.inventory.available) {
     const remaining = Math.max(0, itemData.inventory.available - cartQuantity);
-    const feedback = card?.querySelector('.stock-feedback, .nutrex-notice-feedback');
+    const feedback = card?.querySelector('.stock-feedback');
     if (feedback) {
       feedback.textContent = remaining
         ? `Solo puedes agregar ${remaining} unidad${remaining === 1 ? '' : 'es'} más; hay ${itemData.inventory.available} disponibles en total.`
@@ -110,9 +115,6 @@ function addToCart(type, id, card, addButton) {
     }
     return false;
   }
-  const selectedFlavorIndex = card?.querySelector('.flavor-select')?.selectedIndex;
-  const selectedFlavorData = itemData.flavors?.[selectedFlavorIndex];
-  if (selectedFlavorData?.status?.toLowerCase().includes('agotado')) return false;
   const selectedFlavor = type === 'product'
     ? card?.querySelector('.flavor-select')?.selectedOptions[0]?.textContent.trim() || ''
     : '';
@@ -334,9 +336,8 @@ welcomeBotOptions.addEventListener('click', event => {
 document.addEventListener('click', event => {
   const addButton = event.target.closest('.add-to-cart-btn');
   if (addButton) {
-    const card = addButton.closest('.product-card, .combo-card, .nutrex-notice');
+    const card = addButton.closest('.product-card, .combo-card');
     const added = addToCart(addButton.dataset.cartType, addButton.dataset.cartId, card, addButton);
-    if (added && card?.matches('.nutrex-notice')) card.close();
     return;
   }
 
@@ -422,13 +423,17 @@ function productCard(p) {
     ? Math.round((offerSavings / regularOfferTotal) * 100)
     : 0;
   const isPreorder = p.status?.toLowerCase().includes('preventa');
+  const initialStatus = p.flavors?.[0]?.status || p.status || '';
+  const isUnavailable = initialStatus.toLowerCase().includes('agotado');
   const stockHeading = isPreorder
     ? `Preventa${p.inventory?.lotNumber ? ` · Lote ${p.inventory.lotNumber}` : ''}`
     : 'Disponibilidad inmediata';
   const productBadge = isPreorder
     ? `<span class="product-badge nutrex-preorder-badge">${stockHeading}</span>`
     : p.featured ? '<span class="product-badge">Destacado</span>' : '';
-  const addButtonLabel = isPreorder
+  const addButtonLabel = isUnavailable
+    ? 'Agotado'
+    : isPreorder
     ? `Agregar al pedido · ${money(p.price)}`
     : 'Agregar al carrito';
   
@@ -495,7 +500,7 @@ function productCard(p) {
             </span>
           </div>
         ` : ''}
-        ${p.inventory ? `
+        ${p.inventory && p.showInventory !== false ? `
           <div class="stock-callout" data-stock-product="${p.id}">
             <div class="stock-callout-heading">
               <strong>${stockHeading}</strong>
@@ -518,14 +523,14 @@ function productCard(p) {
           </span>
           ${p.savings ? `<span class="savings-badge">Ahorras ${money(p.savings)}</span>` : ''}
           ${p.offer ? '<span class="unit-price-note">Precio por unidad</span>' : ''}
-          <small class="product-status ${productStatusClass(p.flavors?.[0]?.status || p.status)}">${p.flavors?.[0]?.status || p.status || ''}</small>
+          ${p.showStatus === false ? '' : `<small class="product-status ${productStatusClass(p.flavors?.[0]?.status || p.status)}">${p.flavors?.[0]?.status || p.status || ''}</small>`}
         </div>
         ${p.offer ? `
           <div class="offer-actions">
-            <button class="card-btn add-to-cart-btn offer-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-add-quantity="${p.offer.quantity}" data-available-label="Agregar dúo · ${money(p.offer.price)}">Agregar dúo · ${money(p.offer.price)}</button>
-            <button class="card-btn add-to-cart-btn offer-single-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="Agregar 1 · ${money(p.price)}">Agregar 1 · ${money(p.price)}</button>
+            <button class="card-btn add-to-cart-btn offer-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-add-quantity="${p.offer.quantity}" data-available-label="Agregar dúo · ${money(p.offer.price)}"${isUnavailable ? ' disabled' : ''}>${isUnavailable ? 'Agotado' : `Agregar dúo · ${money(p.offer.price)}`}</button>
+            <button class="card-btn add-to-cart-btn offer-single-cta" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="Agregar 1 · ${money(p.price)}"${isUnavailable ? ' disabled' : ''}>${isUnavailable ? 'Agotado' : `Agregar 1 · ${money(p.price)}`}</button>
           </div>
-        ` : `<button class="card-btn add-to-cart-btn${isPreorder ? ' nutrex-preorder-cta' : ''}" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="${addButtonLabel}">${addButtonLabel}</button>`}
+        ` : `<button class="card-btn add-to-cart-btn${isPreorder ? ' nutrex-preorder-cta' : ''}" type="button" data-cart-type="product" data-cart-id="${p.id}" data-available-label="${addButtonLabel}"${isUnavailable ? ' disabled' : ''}>${addButtonLabel}</button>`}
       </div>
     </article>`;
 }
@@ -556,41 +561,6 @@ filters.addEventListener('click', e => {
 
 renderFeaturedProducts();
 renderProducts();
-
-const nutrexNotice = document.getElementById('nutrexNotice');
-const nutrexNoticeClose = document.getElementById('nutrexNoticeClose');
-const nutrexProduct = products.find(product => product.id === 'nutrex60');
-if (nutrexNotice && nutrexNoticeClose && nutrexProduct?.inventory) {
-  const { available, lotSize } = nutrexProduct.inventory;
-  const stockRatio = Math.round((available / lotSize) * 100);
-  const lotNumber = nutrexProduct.inventory.lotNumber;
-  document.querySelector('.nutrex-notice-label').textContent =
-    nutrexProduct.status?.toLowerCase().includes('preventa')
-      ? `Preventa exclusiva${lotNumber ? ` · Lote ${lotNumber}` : ''}`
-      : 'Oferta especial';
-  document.getElementById('nutrexNoticeStockText').textContent =
-    `🔥 Preventa${lotNumber ? ` · Lote ${lotNumber}` : ''}: Solo quedan ${available} de ${lotSize} unidades`;
-  document.getElementById('nutrexNoticeStockCount').textContent = `${stockRatio}% disponible`;
-  const stockMeter = nutrexNotice.querySelector('.nutrex-stock-meter');
-  stockMeter.setAttribute('aria-valuemax', String(lotSize));
-  stockMeter.setAttribute('aria-valuenow', String(available));
-  document.getElementById('nutrexNoticeStockBar').style.width = `${stockRatio}%`;
-  document.getElementById('nutrexNoticeSinglePrice').textContent = money(nutrexProduct.price);
-  const nutrexNoticeOriginalPrice = document.getElementById('nutrexNoticeOriginalPrice');
-  nutrexNoticeOriginalPrice.hidden = !(nutrexProduct.originalPrice > nutrexProduct.price);
-  if (!nutrexNoticeOriginalPrice.hidden) {
-    nutrexNoticeOriginalPrice.textContent = `Antes ${money(nutrexProduct.originalPrice)}`;
-  }
-  nutrexNotice.querySelector('.nutrex-notice-cta').textContent =
-    `Agregar al carrito · ${money(nutrexProduct.price)}`;
-
-  window.setTimeout(() => {
-    nutrexNotice.showModal();
-  }, 700);
-  nutrexNoticeClose.addEventListener('click', () => {
-    nutrexNotice.close();
-  });
-}
 
 // Render de combos con soporte para lazy loading y decoding async
 comboGrid.innerHTML = combos.map(c => `

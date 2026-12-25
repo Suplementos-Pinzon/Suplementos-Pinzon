@@ -2019,18 +2019,6 @@ summary:focus-visible {
   color: #fff;
 }
 
-.product-card[data-product-id="nutrex60"] .price-values strong {
-  color: #176b37;
-  text-shadow: 0 0 14px rgba(243, 207, 114, .45);
-  animation: nutrex-price-glow 3s ease-in-out infinite;
-}
-
-.nutrex-unit-price strong {
-  color: #176b37;
-  text-shadow: 0 0 14px rgba(243, 207, 114, .45);
-  animation: nutrex-price-glow 3s ease-in-out infinite;
-}
-
 #nutrexNoticeOriginalPrice {
   color: #777b78;
   font-size: 13px;
@@ -2055,11 +2043,6 @@ summary:focus-visible {
 @keyframes nutrex-card-glow {
   0%, 100% { box-shadow: 0 12px 30px rgba(20, 72, 43, .1), 0 0 0 2px rgba(232, 194, 92, .14); }
   50% { box-shadow: 0 16px 34px rgba(20, 72, 43, .16), 0 0 0 3px rgba(232, 194, 92, .3); }
-}
-
-@keyframes nutrex-price-glow {
-  0%, 100% { text-shadow: 0 0 4px rgba(243, 207, 114, .2); }
-  50% { text-shadow: 0 0 14px rgba(243, 207, 114, .62); }
 }
 
 .cart-fab {

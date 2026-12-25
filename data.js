@@ -15,17 +15,59 @@ window.SP_DATA = {
       ],
       featured: true
     },
+    {
+      id: 'olympus-creatine-grape-301g',
+      name: 'Olympus Creatina Monohidratada Uva',
+      presentation: '301 g · 43 servidas',
+      price: 11.00,
+      category: 'Creatinas',
+      image: 'assets/optimized/creatinas/olympus-grape-301g-v3.png',
+      status: 'Por encargo',
+      description: 'Creatina monohidratada micronizada sabor uva, con 5 g por porción.',
+      highlights: [
+        '5 g de creatina por porción',
+        '301 g · 43 servidas'
+      ]
+    },
+    {
+      id: 'olympus-creatine-fruit-punch-301g',
+      name: 'Olympus Creatina Monohidratada Fruit Punch',
+      presentation: '301 g · 43 servidas',
+      price: 11.00,
+      category: 'Creatinas',
+      image: 'assets/optimized/creatinas/olympus-fruit-punch-301g-v3.png',
+      status: 'Por encargo',
+      description: 'Creatina monohidratada micronizada sabor Fruit Punch, con 5 g por porción.',
+      highlights: [
+        '5 g de creatina por porción',
+        '301 g · 43 servidas'
+      ]
+    },
+    {
+      id: 'olympus-creatine-pineapple-301g',
+      name: 'Olympus Creatina Monohidratada Piña',
+      presentation: '301 g · 43 servidas',
+      price: 11.00,
+      category: 'Creatinas',
+      image: 'assets/optimized/creatinas/olympus-pineapple-301g-v3.png',
+      status: 'Por encargo',
+      description: 'Creatina monohidratada micronizada sabor piña, con 5 g por porción.',
+      highlights: [
+        '5 g de creatina por porción',
+        '301 g · 43 servidas'
+      ]
+    },
     { 
       id: 'nutrex60', 
       name: 'Creatina Nutrex Monohidratada',
       presentation: '60 servidas', 
       price: 11.50,
       originalPrice: 13.75,
-      inventory: { available: 10, lotSize: 12, lotNumber: 2 },
+      showStatus: false,
       featuredPriority: 1,
       category: 'Creatinas', 
       image: 'assets/creatinas/nutrex.webp', 
-      status: 'Preventa',
+      status: 'Disponible ahora',
       description: 'Creatina monohidratada micronizada para complementar entrenamientos de fuerza y apoyar el rendimiento en ejercicios intensos. Su sabor neutro facilita combinarla con otras bebidas.',
       highlights: [
         'Apoya fuerza y potencia en ejercicios intensos',
@@ -60,7 +102,7 @@ window.SP_DATA = {
       offer: { quantity: 2, price: 26.00 },
       category: 'Creatinas',
       image: 'assets/optimized/creatinas/cbum-raw-blue-raspberry.png',
-      status: 'Por encargo',
+      status: 'Agotado',
       description: 'Creatina monohidratada de grado premium con sabor a frambuesa azul, pensada para complementar rutinas de fuerza. Sabor refrescante que puedes mezclar con agua.',
       highlights: [
         'Creatina monohidratada · 30 porciones',
@@ -75,7 +117,7 @@ window.SP_DATA = {
       offer: { quantity: 2, price: 26.00 },
       category: 'Creatinas',
       image: 'assets/optimized/creatinas/cbum-raw-cherry-limeade.png',
-      status: 'Por encargo',
+      status: 'Agotado',
       description: 'Creatina monohidratada con sabor Cherry Limeade, pensada para complementar rutinas de fuerza. Combina un toque cítrico y dulce de cereza con lima.',
       highlights: [
         'Creatina monohidratada · 30 porciones',
