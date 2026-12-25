@@ -23,7 +23,7 @@ window.SP_DATA = {
       category: 'Creatinas',
       image: 'assets/optimized/creatinas/olympus-grape-301g-v3.png',
       status: 'Por encargo',
-      description: 'Creatina monohidratada micronizada sabor uva, con 5 g por porción.',
+      description: 'Te ayuda a ganar fuerza y rendir más en series pesadas y esfuerzos explosivos. Con sabor a uva, 5 g de creatina por porción.',
       highlights: [
         '5 g de creatina por porción',
         '301 g · 43 servidas'
@@ -37,7 +37,7 @@ window.SP_DATA = {
       category: 'Creatinas',
       image: 'assets/optimized/creatinas/olympus-fruit-punch-301g-v3.png',
       status: 'Por encargo',
-      description: 'Creatina monohidratada micronizada sabor Fruit Punch, con 5 g por porción.',
+      description: 'Apoya el aumento de masa muscular cuando la combinas con entrenamiento de fuerza. Sabor frutal, 5 g de creatina por porción.',
       highlights: [
         '5 g de creatina por porción',
         '301 g · 43 servidas'
@@ -51,7 +51,7 @@ window.SP_DATA = {
       category: 'Creatinas',
       image: 'assets/optimized/creatinas/olympus-pineapple-301g-v3.png',
       status: 'Por encargo',
-      description: 'Creatina monohidratada micronizada sabor piña, con 5 g por porción.',
+      description: 'Te ayuda a sacar más repeticiones y progresar en tus entrenamientos. Sabor a piña, 5 g de creatina por porción.',
       highlights: [
         '5 g de creatina por porción',
         '301 g · 43 servidas'
