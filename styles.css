@@ -86,6 +86,13 @@ dialog[open] .cart-panel{animation:cart-slide-in .32s cubic-bezier(.2,.75,.25,1)
 .cart-item-controls .cart-remove{width:auto;padding:0 8px;border:0;color:#a51f24;font-size:11px}
 .cart-item-subtotal{grid-column:1/-1;justify-self:end;font-size:14px}
 .cart-footer{display:block;padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #e4e4e7;background:#fafafa;color:#17171a}
+.cart-delivery{display:grid;gap:7px;margin-bottom:14px}
+.cart-delivery label{font-size:12px;font-weight:900;color:#34343b}
+.cart-delivery textarea{width:100%;resize:none;min-height:58px;padding:10px 12px;border:1px solid #d7d7dc;border-radius:10px;background:#fff;color:#17171a;font:inherit;font-size:13px;line-height:1.4}
+.cart-delivery textarea:focus{border-color:#25a84e;outline:3px solid rgba(37,168,78,.12)}
+.cart-delivery small{color:#777780;font-size:11px}
+.cart-delivery.is-invalid textarea{border-color:#b4232a}
+.cart-delivery.is-invalid small{color:#b4232a;font-weight:800}
 .cart-footer .cart-total-row{display:flex;align-items:center;justify-content:space-between;font-size:14px}
 .cart-total-row strong{font-size:24px}
 .cart-footer p{margin:8px 0 16px;color:#66666e;font-size:12px;line-height:1.45}
@@ -647,6 +654,10 @@ a[href*="wa.me"].btn-secondary:hover {
 .price-row .product-status--neutral {
   background: #f1f1f3;
   color: #55555f;
+}
+
+.price-row .product-status--hidden {
+  display: none;
 }
 
 .card-btn {

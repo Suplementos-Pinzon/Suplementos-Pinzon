@@ -398,6 +398,11 @@
       </header>
       <div class="cart-items" id="cartItems" aria-live="polite"></div>
       <footer class="cart-footer">
+        <div class="cart-delivery">
+          <label for="cartDelivery">Lugar de entrega</label>
+          <textarea id="cartDelivery" rows="2" maxlength="180" placeholder="Escribe tu sector, corregimiento o punto de encuentro" aria-describedby="cartDeliveryHint"></textarea>
+          <small id="cartDeliveryHint">Indica dónde prefieres coordinar la entrega.</small>
+        </div>
         <div class="cart-total-row">
           <span>Total estimado</span>
           <strong id="cartTotal">$0.00</strong>
@@ -414,7 +419,7 @@
     <p class="footer-note">Los suplementos no sustituyen una alimentación equilibrada ni asesoría profesional.</p>
   </footer>
 
-  <script src="data.js?v=92"></script>
-  <script src="app.js?v=94"></script>
+  <script src="data.js?v=95"></script>
+  <script src="app.js?v=96"></script>
 </body>
 </html>

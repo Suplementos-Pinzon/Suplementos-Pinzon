@@ -21,7 +21,7 @@ window.SP_DATA = {
       presentation: '301 g · 43 servidas',
       price: 11.00,
       category: 'Creatinas',
-      image: 'assets/optimized/creatinas/olympus-grape-301g-v3.png',
+      image: 'assets/optimized/creatinas/olympus-grape-301g-v4.png',
       status: 'Por encargo',
       description: 'Te ayuda a ganar fuerza y rendir más en series pesadas y esfuerzos explosivos. Con sabor a uva, 5 g de creatina por porción.',
       highlights: [
@@ -35,7 +35,7 @@ window.SP_DATA = {
       presentation: '301 g · 43 servidas',
       price: 11.00,
       category: 'Creatinas',
-      image: 'assets/optimized/creatinas/olympus-fruit-punch-301g-v3.png',
+      image: 'assets/optimized/creatinas/olympus-fruit-punch-301g-v4.png',
       status: 'Por encargo',
       description: 'Apoya el aumento de masa muscular cuando la combinas con entrenamiento de fuerza. Sabor frutal, 5 g de creatina por porción.',
       highlights: [
@@ -49,12 +49,42 @@ window.SP_DATA = {
       presentation: '301 g · 43 servidas',
       price: 11.00,
       category: 'Creatinas',
-      image: 'assets/optimized/creatinas/olympus-pineapple-301g-v3.png',
+      image: 'assets/optimized/creatinas/olympus-pineapple-301g-v4.png',
       status: 'Por encargo',
       description: 'Te ayuda a sacar más repeticiones y progresar en tus entrenamientos. Sabor a piña, 5 g de creatina por porción.',
       highlights: [
         '5 g de creatina por porción',
         '301 g · 43 servidas'
+      ]
+    },
+    {
+      id: 'olympus-women-mixed-berry',
+      name: 'Olympus Creatine for Women Mixed Berry',
+      presentation: '300 g',
+      price: 18.00,
+      category: 'Creatinas',
+      image: 'assets/optimized/creatinas/olympus-women-mixed-berry-pink.png',
+      status: 'Por encargo',
+      description: 'Creatina para mujer con colágeno e hialuronato. Apoya tu fuerza en entrenamientos de glúteos y piernas, con sabor a frutos rojos.',
+      highlights: [
+        '5 g de creatina por porción',
+        '2 g de colágeno hidrolizado',
+        '300 g · Sabor Mixed Berry'
+      ]
+    },
+    {
+      id: 'olympus-women-fruit-punch',
+      name: 'Olympus Creatine for Women Fruit Punch',
+      presentation: '300 g',
+      price: 18.00,
+      category: 'Creatinas',
+      image: 'assets/optimized/creatinas/olympus-women-fruit-punch-orange.png',
+      status: 'Por encargo',
+      description: 'Creatina para mujer con colágeno e hialuronato. Te ayuda a rendir más y ganar músculo cuando entrenas fuerza, con un sabor frutal.',
+      highlights: [
+        '5 g de creatina por porción',
+        '2 g de colágeno hidrolizado',
+        '300 g · Sabor Fruit Punch'
       ]
     },
     { 
@@ -169,6 +199,47 @@ window.SP_DATA = {
       benefits: [
         'Su presentación de 200 porciones es práctica para el uso diario.'
       ],
+    },
+    {
+      id: 'mutant-whey-5lb',
+      name: 'Mutant Whey',
+      presentation: '5 lb · 61 servidas',
+      price: 56.00,
+      category: 'Proteínas',
+      image: 'assets/optimized/mutant-whey-5lb/mutant-whey-vanilla-5lb.png',
+      status: 'Por encargo',
+      description: 'Proteína Mutant Whey de 5 lb, con 61 servidas, disponible en cinco sabores.',
+      highlights: [
+        '5 lb · 61 servidas',
+        'Cinco sabores disponibles'
+      ],
+      flavors: [
+        {
+          name: 'Vainilla',
+          image: 'assets/optimized/mutant-whey-5lb/mutant-whey-vanilla-5lb.png',
+          description: 'Te ayuda a completar tu proteína diaria. Su sabor suave combina bien con frutas y avena.'
+        },
+        {
+          name: 'Chocolate Fudge Brownie',
+          image: 'assets/optimized/mutant-whey-5lb/mutant-whey-chocolate-fudge-brownie-5lb.png',
+          description: 'Apoya el desarrollo muscular junto con el entrenamiento de fuerza. Sabor intenso a chocolate y brownie.'
+        },
+        {
+          name: 'Cookies & Cream',
+          image: 'assets/optimized/mutant-whey-5lb/mutant-whey-cookies-cream-5lb.png',
+          description: 'Apoya la recuperación muscular después de entrenar. Sabor cremoso a galletas con crema.'
+        },
+        {
+          name: 'Strawberry Cream',
+          image: 'assets/optimized/mutant-whey-5lb/mutant-whey-strawberry-cream-5lb.png',
+          description: 'Una forma práctica de sumar proteína entre comidas. Sabor a fresa con crema.'
+        },
+        {
+          name: 'Triple Chocolate',
+          image: 'assets/optimized/mutant-whey-5lb/mutant-whey-triple-chocolate-5lb.png',
+          description: 'Te ayuda a alcanzar tu meta de proteína para ganar o mantener músculo. Para los amantes del chocolate.'
+        }
+      ]
     },
     { 
       id: 'r1source7', 

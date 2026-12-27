@@ -11,6 +11,9 @@ const cartItems = document.getElementById('cartItems');
 const cartCount = document.getElementById('cartCount');
 const cartTotal = document.getElementById('cartTotal');
 const cartCheckout = document.getElementById('cartCheckout');
+const cartDelivery = document.getElementById('cartDelivery');
+const cartDeliveryWrap = cartDelivery.closest('.cart-delivery');
+const cartDeliveryHint = document.getElementById('cartDeliveryHint');
 const revealObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -50,6 +53,7 @@ function money(value) { return value == null ? 'Consultar' : `$${value.toFixed(2
 
 function productStatusClass(status = '') {
   const normalizedStatus = status.toLowerCase();
+  if (normalizedStatus.includes('por encargo')) return 'product-status--hidden';
   if (normalizedStatus.includes('preventa')) return 'product-status--preorder';
   if (normalizedStatus.includes('disponible')) return 'product-status--available';
   if (normalizedStatus.includes('encargo') || normalizedStatus.includes('pedido') || normalizedStatus.includes('agotado')) {
@@ -200,10 +204,26 @@ function renderCart(animate = false) {
     ...orderLines,
     '',
     `Total: ${hasUnpricedItems ? (total > 0 ? `${money(total)} en productos con precio publicado; total final por confirmar` : 'por confirmar') : money(total)}`,
+    `Lugar de entrega: ${cartDelivery.value.trim() || 'Por confirmar'}`,
     'Quedo pendiente de confirmar disponibilidad y coordinar la entrega.'
   ].join('\n');
   cartCheckout.href = waBase + encodeURIComponent(message);
 }
+
+cartDelivery.addEventListener('input', () => {
+  cartDeliveryWrap.classList.remove('is-invalid');
+  cartDeliveryHint.textContent = 'Indica dónde prefieres coordinar la entrega.';
+  renderCart(false);
+});
+
+cartCheckout.addEventListener('click', event => {
+  if (!cartDelivery.value.trim()) {
+    event.preventDefault();
+    cartDeliveryWrap.classList.add('is-invalid');
+    cartDeliveryHint.textContent = 'Escribe el lugar o sector donde prefieres recibir la entrega.';
+    cartDelivery.focus();
+  }
+});
 
 cartOpenBtn.addEventListener('click', () => cartDialog.showModal());
 document.getElementById('cartCloseBtn').addEventListener('click', () => cartDialog.close());
