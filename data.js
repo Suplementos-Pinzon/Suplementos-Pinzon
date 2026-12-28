@@ -418,7 +418,7 @@ window.SP_DATA = {
       presentation: '12 lb', 
       price: 53.00,
       category: 'Ganadores de peso', 
-      image: 'assets/optimized/mass-gainermutant12lb/MutantMassChoco.webp',
+      image: 'assets/optimized/mass-gainermutant12lb/MutantMassChoco-transparent.png',
       status: 'Por encargo',
       highlights: [
         'Aporta carbohidratos y proteína por porción',
@@ -433,7 +433,7 @@ window.SP_DATA = {
       ],
       usage: 'Mezclar 4 scoops en 16 a 24 oz de agua o leche. Tomar después de entrenar o como colación hipercalórica.',
       flavors: [
-        { name: 'Triple Chocolate', image: 'assets/optimized/mass-gainermutant12lb/MutantMassChoco.webp', description: 'Sabor intenso a malteada de chocolate.' },
+        { name: 'Triple Chocolate', image: 'assets/optimized/mass-gainermutant12lb/MutantMassChoco-transparent.png', description: 'Sabor intenso a malteada de chocolate.' },
         { name: 'Cookies & Cream', image: 'assets/optimized/mass-gainermutant12lb/MutantMassCookCre.webp', description: 'Sabor dulce inspirado en galletas con crema.' },
         { name: 'Vanilla Ice Cream', image: 'assets/optimized/mass-gainermutant12lb/MutantMassVanil.webp', description: 'Vainilla suave, como helado; fácil de combinar.' }
       ]
@@ -444,7 +444,7 @@ window.SP_DATA = {
       presentation: '20 lb', 
       price: 85.00,
       category: 'Ganadores de peso', 
-      image: 'assets/optimized/mass-gainermutant20lb/mutantchoco.webp',
+      image: 'assets/optimized/mass-gainermutant20lb/mutantchoco-transparent.png',
       status: 'Por encargo',
       highlights: [
         'Aporta carbohidratos y proteína por porción',
@@ -459,7 +459,7 @@ window.SP_DATA = {
       ],
       usage: 'Mezclar 4 scoops en 20 oz de agua o leche. Consumir dividido a lo largo del día o post-entreno.',
       flavors: [
-        { name: 'Triple Chocolate', image: 'assets/optimized/mass-gainermutant20lb/mutantchoco.webp', description: 'Sabor intenso a malteada de chocolate.' },
+        { name: 'Triple Chocolate', image: 'assets/optimized/mass-gainermutant20lb/mutantchoco-transparent.png', description: 'Sabor intenso a malteada de chocolate.' },
         { name: 'Cookies & Cream', image: 'assets/optimized/mass-gainermutant20lb/mutantcookcream.webp', description: 'Sabor dulce inspirado en galletas con crema.' },
         { name: 'Vanilla Ice Cream', image: 'assets/optimized/mass-gainermutant20lb/mutantvanilla.webp', description: 'Vainilla suave, como helado; fácil de combinar.' }
       ]
@@ -470,7 +470,7 @@ window.SP_DATA = {
       presentation: '270 g · 30 porciones',
       price: 26.00,
       category: 'Pre-entrenos',
-      image: 'assets/pre-entrenos/mutant-madness-fruit-punch.webp',
+      image: 'assets/pre-entrenos/mutant-madness-fruit-punch-transparent.png',
       status: 'Por encargo',
       description: 'Pre-entreno ultra concentrado Mutant Madness con cafeína, pensado para acompañar tu preparación antes de entrenar. Presentación de 270 g y 30 porciones; revisa los ingredientes y advertencias del envase.',
       highlights: [
@@ -484,7 +484,7 @@ window.SP_DATA = {
       ],
       usage: 'Sigue las indicaciones y advertencias del envase. Evita combinarlo con otras fuentes de cafeína sin revisar primero la etiqueta.',
       flavors: [
-        { name: 'Fruit Punch', image: 'assets/pre-entrenos/mutant-madness-fruit-punch.webp' },
+        { name: 'Fruit Punch', image: 'assets/pre-entrenos/mutant-madness-fruit-punch-transparent.png' },
         { name: 'Blue Raspberry', image: 'assets/pre-entrenos/mutant-madness-blue-raspberry.webp' },
         { name: 'Lemonade', image: 'assets/pre-entrenos/mutant-madness-lemonade.webp' }
       ]
@@ -525,7 +525,7 @@ window.SP_DATA = {
       price: 19.00,
       offer: { quantity: 2, price: 36.00 },
       category: 'Pre-entrenos',
-      image: 'assets/pre-entrenos/nutrex-outrage-blue-raspberry.png',
+      image: 'assets/pre-entrenos/nutrex-outrage-blue-raspberry-transparent.png',
       status: 'Por encargo',
       description: 'Pre-entreno ultra estimulante para acompañar sesiones exigentes, con opciones de sabor frutales. Revisa los ingredientes y las advertencias del envase.',
       highlights: [
@@ -535,7 +535,7 @@ window.SP_DATA = {
       flavors: [
         {
           name: 'Blue Raspberry',
-          image: 'assets/pre-entrenos/nutrex-outrage-blue-raspberry.png',
+          image: 'assets/pre-entrenos/nutrex-outrage-blue-raspberry-transparent.png',
           description: 'Frambuesa azul de sabor intenso y refrescante.'
         },
         {
