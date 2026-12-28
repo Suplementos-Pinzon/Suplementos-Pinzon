@@ -193,6 +193,38 @@ footer{background:#050506;color:#aaaab0;padding:32px max(24px,calc((100vw - var(
   transform: scale(1.05) !important;
 }
 
+.product-image.cbum-raw-creatine-blue-raspberry img,
+.product-image.cbum-raw-creatine-cherry-limeade img,
+.product-image.core-premium-creatine-unflavored img,
+.product-image.wellah-creatine-coconut-lime img {
+  width: 78% !important;
+  height: 78% !important;
+  transform: scale(1) !important;
+}
+
+.product-card:hover .product-image.cbum-raw-creatine-blue-raspberry img,
+.product-card:hover .product-image.cbum-raw-creatine-cherry-limeade img,
+.product-card:hover .product-image.core-premium-creatine-unflavored img,
+.product-card:hover .product-image.wellah-creatine-coconut-lime img {
+  transform: scale(1.05) !important;
+}
+
+.product-image.mutantmass-6lb img,
+.product-image.mutantmass-12lb img,
+.product-image.mutantmass-20lb img,
+.product-image.mutant-madness img {
+  width: 78% !important;
+  height: 78% !important;
+  transform: scale(1) !important;
+}
+
+.product-card:hover .product-image.mutantmass-6lb img,
+.product-card:hover .product-image.mutantmass-12lb img,
+.product-card:hover .product-image.mutantmass-20lb img,
+.product-card:hover .product-image.mutant-madness img {
+  transform: scale(1.05) !important;
+}
+
 /* Botón WhatsApp del menú superior (Header) */
 .header-cta {
   background: #25d366 !important;
