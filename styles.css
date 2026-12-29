@@ -1345,24 +1345,6 @@ summary:focus-visible {
   }
 }
 
-.holiday-announcement {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 18px;
-  background: linear-gradient(90deg, #0d4c32, #8b171e 52%, #0d4c32);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.holiday-ornament {
-  color: #ffe08a;
-  white-space: nowrap;
-}
-
 .brand-logo {
   position: relative;
   width: 76px;
@@ -1379,30 +1361,6 @@ summary:focus-visible {
   object-fit: contain;
 }
 
-.hero {
-  background:
-    radial-gradient(circle at 8% 82%, rgba(20, 118, 69, .16), transparent 25%),
-    radial-gradient(circle at 72% 35%, rgba(215, 25, 32, .18), transparent 28%),
-    linear-gradient(120deg, #09090b 0%, #111114 62%, #18090b 100%);
-}
-
-.holiday-eyebrow {
-  color: #f3cf72;
-}
-
-.hero-card {
-  border-color: rgba(232, 194, 92, .35);
-}
-
-.holiday-card-badge {
-  margin: 0 0 16px;
-  color: #f3cf72 !important;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .16em;
-  text-align: center;
-}
-
 .hero-logo-wrap {
   position: relative;
   z-index: 2;
@@ -1412,18 +1370,6 @@ summary:focus-visible {
 .hero-card .hero-logo {
   width: 100%;
   max-height: 300px;
-}
-
-@media (max-width: 620px) {
-  .holiday-announcement {
-    gap: 7px;
-    padding: 8px 10px;
-    font-size: 10px;
-  }
-
-  .holiday-ornament {
-    font-size: 12px;
-  }
 }
 
 .nutrex-notice {
